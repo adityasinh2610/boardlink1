@@ -8,6 +8,7 @@ const validateEnv = () => {
   const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/mern_app';
   const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
   const nodeEnv = process.env.NODE_ENV || 'development';
+  const jwtSecret = process.env.JWT_SECRET || 'boardlink_dev_secret';
 
   if (Number.isNaN(port) || port <= 0) {
     throw new Error('Invalid PORT environment variable');
@@ -18,6 +19,7 @@ const validateEnv = () => {
     mongoUri,
     clientOrigin,
     nodeEnv,
+    jwtSecret,
   };
 };
 
