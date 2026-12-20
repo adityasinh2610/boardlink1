@@ -19,7 +19,9 @@ export default function AdminPage() {
   };
 
   useEffect(() => {
-    loadBoards();
+    fetchBoards()
+      .then((res) => setBoards(res.data || []))
+      .catch((err) => setError(err.message));
   }, []);
 
   const handleCreate = async (e) => {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { fetchReservations, cancelReservation } from '../services/api';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -17,7 +17,9 @@ export default function DashboardPage() {
   };
 
   useEffect(() => {
-    loadReservations();
+    fetchReservations()
+      .then((res) => setReservations(res.data || []))
+      .catch((err) => setError(err.message));
   }, []);
 
   const handleCancel = async (id) => {

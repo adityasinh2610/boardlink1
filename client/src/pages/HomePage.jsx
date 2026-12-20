@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { fetchBoards, createReservation } from '../services/api';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 
 export default function HomePage() {
   const [boards, setBoards] = useState([]);
@@ -25,7 +25,12 @@ export default function HomePage() {
   };
 
   useEffect(() => {
-    loadBoards();
+    const params = {};
+    if (search) params.search = search;
+    if (statusFilter) params.status = statusFilter;
+    fetchBoards(params)
+      .then((res) => setBoards(res.data || []))
+      .catch((err) => setError(err.message));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [statusFilter]);
 
